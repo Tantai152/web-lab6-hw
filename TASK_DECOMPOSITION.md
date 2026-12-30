@@ -2,7 +2,7 @@
 
 - [x] **Task 1: Author Root `AGENTS.md` & Scaffold `mcp-server/` (MCP v2 + `zod/v4`)**
   Tạo `AGENTS.md` đầy đủ ở root repo. Khởi tạo `mcp-server/package.json` (`@modelcontextprotocol/server`, `zod`, TypeScript strict), `tsconfig.json`, và `src/utils/logger.ts` (chỉ ghi ra `stderr`).
-- [ ] **Task 2: Implement Tool 1 (`scan_env_secrets`) & Tool 2 (`audit_wcag_route`)**
+- [x] **Task 2: Implement Tool 1 (`scan_env_secrets`) & Tool 2 (`audit_wcag_route`)**
   Tạo `mcp-server/src/tools/scanEnvSecrets.ts` (regex + basic AST-like token scanning, phát hiện secret lộ & `.env` tracking risk, chặn path traversal) và `mcp-server/src/tools/auditWcagRoute.ts` (audit accessibility tree theo chuẩn WCAG 2.2 AA, có fallback mock snapshot khi offline).
 - [ ] **Task 3: Implement Tool 3 (`propose_a11y_patch` [MUTATING]) & Register Tools**
   Tạo `mcp-server/src/tools/proposeA11yPatch.ts` (sinh unified diff patch không tự ghi đè file) và `mcp-server/src/server.ts` đăng ký cả 3 tool qua `server.registerTool(...)` với `{ isError: true }` error frames.
