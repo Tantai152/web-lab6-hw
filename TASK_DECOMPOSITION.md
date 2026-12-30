@@ -10,5 +10,5 @@
   Hoàn thiện `App.tsx`, `index.css` (contrast cao, focus-visible rõ ràng, semantic landmarks `<header>`, `<main>`, `<section>`), `src/main.tsx` (`createRoot` + `Sentry.init`), và `README.md` kiến trúc ở root.
 - [x] **Task 5: Write Vitest Streak-Edge Regression Tests & Playwright E2E Suite**
   Cấu hình `client/vitest.config.ts`, `client/src/test/setup.ts`, `client/src/utils/streak.test.ts` (test biên: rỗng, toàn thắng, toàn thua, đứt chuỗi bởi hòa/thắng), `client/src/App.test.tsx`, `client/playwright.config.ts`, và `client/e2e/tracker.spec.ts`.
-- [ ] **Task 6: Configure `.github/workflows/ci.yml` & Verify All Local Gates**
+- [x] **Task 6: Configure `.github/workflows/ci.yml` & Verify All Local Gates**
   Tạo `.github/workflows/ci.yml` chạy đủ 4 gates (`tsc --noEmit`, `eslint`, `vitest run`, `playwright test`). Chạy `typecheck`, `lint`, `test`, và `build` trong `client/` đảm bảo 0 lỗi.

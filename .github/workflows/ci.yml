@@ -1,0 +1,68 @@
+name: CI — hw-3 Man Dan FC Streak Tracker
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: client
+
+jobs:
+  quality-gates:
+    name: CI gates (typecheck · lint · unit · e2e)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install client dependencies
+        run: npm ci
+
+      # Gate 1 — TypeScript strict type safety (tsc --noEmit)
+      - name: "Gate 1: typecheck (tsc --noEmit)"
+        run: npm run typecheck
+
+      # Gate 2 — ESLint 9 flat config
+      - name: "Gate 2: lint (eslint .)"
+        run: npm run lint
+
+      # Gate 3 — Vitest unit & component tests (vitest run)
+      - name: "Gate 3: unit tests (vitest run)"
+        run: npm run test
+
+      # Install the Chromium build used by Playwright before the E2E gate.
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      # Gate 4 — Playwright E2E tests (playwright test)
+      - name: "Gate 4: e2e tests (playwright test)"
+        run: npm run test:e2e
+
+      - name: Upload Playwright artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-artifacts
+          path: |
+            client/playwright-report/
+            client/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
