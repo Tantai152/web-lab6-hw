@@ -3,6 +3,7 @@ import path from "node:path";
 
 /** Shape of an expected tool error frame returned to MCP clients. */
 export interface ToolErrorResult {
+  [key: string]: unknown;
   isError: true;
   content: Array<{ type: "text"; text: string }>;
 }
@@ -17,6 +18,7 @@ export function toolError(message: string): ToolErrorResult {
 
 /** Success result carrying typed structured content + a JSON text mirror. */
 export function toolSuccess<T extends Record<string, unknown>>(data: T): {
+  [key: string]: unknown;
   content: Array<{ type: "text"; text: string }>;
   structuredContent: T;
 } {

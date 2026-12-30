@@ -280,7 +280,7 @@ function auditHtml(html: string): WcagViolation[] {
 
     switch (tag.name) {
       case "img": {
-        const alt = attrs.get("alt");
+        const alt = attrs.get("alt") ?? null;
         if (alt === null) {
           violations.push(
             makeViolation(html, tag, attrs, {
