@@ -2,8 +2,8 @@ import mongoose from 'mongoose';
 
 /**
  * Clean Mongoose 8 connection helper.
- * Mongoose 8 no longer accepts/needs the legacy `useNewUrlParser` or
- * `useUnifiedTopology` flags, so they are intentionally omitted.
+ * Mongoose 8 removed the legacy connection parser/topology flags, so only
+ * modern options (server selection timeout, pool size) are passed here.
  */
 export async function connectDatabase(uri: string): Promise<typeof mongoose> {
   if (!uri) {

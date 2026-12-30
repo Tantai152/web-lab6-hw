@@ -102,7 +102,6 @@ export function StoriesCarousel({ stories }: StoriesCarouselProps) {
               }}
               onClick={() => setActiveIndex(index)}
               aria-haspopup="dialog"
-              aria-label={`Mở câu chuyện: ${story.title} — ${story.location}, ${story.dateLabel}`}
             >
               <span className="story-chip__ring" style={{ ['--story-accent' as string]: story.accent }}>
                 <img
@@ -170,14 +169,14 @@ export function StoriesCarousel({ stories }: StoriesCarouselProps) {
               </p>
 
               <div className="story-dialog__controls">
-                <button type="button" className="btn btn--ghost" onClick={showPrev} aria-label="Câu chuyện trước">
-                  ← Trước
+                <button type="button" className="btn btn--ghost" onClick={showPrev}>
+                  Câu chuyện trước
                 </button>
                 <span className="story-dialog__counter" aria-live="polite">
                   {(activeIndex ?? 0) + 1} / {stories.length}
                 </span>
-                <button type="button" className="btn btn--ghost" onClick={showNext} aria-label="Câu chuyện tiếp theo">
-                  Tiếp →
+                <button type="button" className="btn btn--ghost" onClick={showNext}>
+                  Câu chuyện tiếp theo
                 </button>
               </div>
             </div>

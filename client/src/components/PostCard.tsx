@@ -109,10 +109,6 @@ export function PostCard({ post, viewerUid, bookmarked, onToggleLike, onToggleBo
   const authorHeadingId = useId();
   const liked = post.likes.includes(viewerUid);
   const likeCount = post.likes.length;
-  const likeLabel = liked ? `Bỏ thích bài viết của ${post.authorName}` : `Thích bài viết của ${post.authorName}`;
-  const bookmarkLabel = bookmarked
-    ? `Bỏ lưu bài viết của ${post.authorName}`
-    : `Lưu bài viết của ${post.authorName}`;
 
   return (
     <article className="post-card" aria-labelledby={authorHeadingId} data-post-id={post._id}>
@@ -143,19 +139,19 @@ export function PostCard({ post, viewerUid, bookmarked, onToggleLike, onToggleBo
       <p className="post-card__caption">{renderCaption(post.caption)}</p>
 
       <footer className="post-card__actions">
+        {/* Accessible name comes from the visible label + count (WCAG 2.5.3 Label in Name),
+            while aria-pressed communicates the toggle state. */}
         <button
           type="button"
           className={liked ? 'action-btn action-btn--like is-active' : 'action-btn action-btn--like'}
           aria-pressed={liked}
-          aria-label={likeLabel}
           onClick={() => void onToggleLike(post._id)}
         >
           <HeartIcon filled={liked} />
-          <span className="action-btn__text" aria-hidden="true">
-            Thích
-          </span>
-          <span className="action-btn__count" aria-hidden="true">
+          <span className="action-btn__text">Thích</span>
+          <span className="action-btn__count">
             {formatCount(likeCount)}
+            <span className="visually-hidden"> lượt thích</span>
           </span>
         </button>
 
@@ -163,13 +159,10 @@ export function PostCard({ post, viewerUid, bookmarked, onToggleLike, onToggleBo
           type="button"
           className={bookmarked ? 'action-btn action-btn--bookmark is-active' : 'action-btn action-btn--bookmark'}
           aria-pressed={bookmarked}
-          aria-label={bookmarkLabel}
           onClick={() => onToggleBookmark(post._id)}
         >
           <BookmarkIcon filled={bookmarked} />
-          <span className="action-btn__text" aria-hidden="true">
-            {bookmarked ? 'Đã lưu' : 'Lưu'}
-          </span>
+          <span className="action-btn__text">{bookmarked ? 'Đã lưu' : 'Lưu'}</span>
         </button>
       </footer>
     </article>

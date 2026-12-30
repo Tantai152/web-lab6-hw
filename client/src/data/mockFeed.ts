@@ -1,4 +1,4 @@
-﻿import {
+import {
   postSchema,
   storiesSchema,
   type Post,
@@ -9,11 +9,11 @@
  * Fallback feed for local/offline development.
  * All media are self-contained SVG data URIs so images render even with no network.
  * The incident coverage below is illustrative demo content for the campaign
- * #JusticeForHimassTanVuu â€” it does not assert unverified facts about any person.
+ * #JusticeForHimassTanVuu — it does not assert unverified facts about any person.
  */
 
 export const DEMO_VIEWER_UID = 'demo-viewer-uid';
-export const DEMO_VIEWER_NAME = 'Báº¡n (khÃ¡ch demo)';
+export const DEMO_VIEWER_NAME = 'Bạn (khách demo)';
 
 type Motif = 'vigil' | 'petition' | 'factcheck' | 'legal' | 'mural' | 'press';
 
@@ -178,64 +178,64 @@ function minutesAgo(minutes: number): string {
 
 const storyDefs: Array<Omit<Story, '_id' | 'coverUrl' | 'summary'> & { motif: Motif; colors: [string, string, string]; summary: string }> = [
   {
-    title: 'Lá»… tháº¯p náº¿n cáº§u cÃ´ng lÃ½',
-    location: 'Há»“ HoÃ n Kiáº¿m, HÃ  Ná»™i',
-    dateLabel: 'Tá»‘i nay Â· 21:00',
+    title: 'Lễ thắp nến cầu công lý',
+    location: 'Hồ Hoàn Kiếm, Hà Nội',
+    dateLabel: 'Tối nay · 21:00',
     accent: '#ffb454',
     motif: 'vigil',
     colors: ['#140c2e', '#4b1d52', '#ffb454'],
     summary:
-      'Cá»™ng Ä‘á»“ng mang náº¿n vÃ  hoa Ä‘áº¿n khu vá»±c há»“ Ä‘á»ƒ tÆ°á»Ÿng nhá»›, cáº§u mong má»™t quÃ¡ trÃ¬nh Ä‘iá»u tra minh báº¡ch vÃ  cÃ´ng báº±ng.',
+      'Cộng đồng mang nến và hoa đến khu vực hồ để tưởng nhớ, cầu mong một quá trình điều tra minh bạch và công bằng.',
   },
   {
-    title: 'Trao 12.000 chá»¯ kÃ½ kiáº¿n nghá»‹',
-    location: 'TP. Há»“ ChÃ­ Minh',
-    dateLabel: 'HÃ´m nay Â· 09:30',
+    title: 'Trao 12.000 chữ ký kiến nghị',
+    location: 'TP. Hồ Chí Minh',
+    dateLabel: 'Hôm nay · 09:30',
     accent: '#ff8a5c',
     motif: 'petition',
     colors: ['#101a3a', '#2b3e78', '#ff8a5c'],
     summary:
-      'Äáº¡i diá»‡n nhÃ³m Chiáº¿n dá»‹ch trao báº£n kiáº¿n nghá»‹ táº­p thá»ƒ yÃªu cáº§u cÆ¡ quan chá»©c nÄƒng sá»›m cÃ´ng bá»‘ káº¿t luáº­n Ä‘iá»u tra.',
+      'Đại diện nhóm Chiến dịch trao bản kiến nghị tập thể yêu cầu cơ quan chức năng sớm công bố kết luận điều tra.',
   },
   {
-    title: 'BÃ n trÃ²n kiá»ƒm chá»©ng thÃ´ng tin',
-    location: 'ÄÃ  Náºµng',
-    dateLabel: 'HÃ´m qua Â· 19:00',
+    title: 'Bàn tròn kiểm chứng thông tin',
+    location: 'Đà Nẵng',
+    dateLabel: 'Hôm qua · 19:00',
     accent: '#5ad1ff',
     motif: 'factcheck',
     colors: ['#0b2233', '#155e75', '#5ad1ff'],
     summary:
-      'NhÃ³m kiá»ƒm chá»©ng Ä‘á»™c láº­p rÃ  soÃ¡t cÃ¡c Ä‘oáº¡n clip lan truyá»n, tÃ¡ch rÃµ dá»¯ kiá»‡n Ä‘Ã£ xÃ¡c minh vÃ  thÃ´ng tin chÆ°a kiá»ƒm chá»©ng.',
+      'Nhóm kiểm chứng độc lập rà soát các đoạn clip lan truyền, tách rõ dữ kiện đã xác minh và thông tin chưa kiểm chứng.',
   },
   {
-    title: 'TÆ° váº¥n phÃ¡p lÃ½ miá»…n phÃ­',
-    location: 'Cáº§n ThÆ¡',
-    dateLabel: 'HÃ´m qua Â· 14:00',
+    title: 'Tư vấn pháp lý miễn phí',
+    location: 'Cần Thơ',
+    dateLabel: 'Hôm qua · 14:00',
     accent: '#ffd166',
     motif: 'legal',
     colors: ['#1c1630', '#3b2f63', '#ffd166'],
     summary:
-      'CÃ¡c luáº­t sÆ° tÃ¬nh nguyá»‡n hÆ°á»›ng dáº«n ngÆ°á»i dÃ¢n vá» quyá»n tiáº¿p cáº­n thÃ´ng tin vÃ  cÃ¡ch gá»­i yÃªu cáº§u, pháº£n Ã¡nh Ä‘Ãºng tháº©m quyá»n.',
+      'Các luật sư tình nguyện hướng dẫn người dân về quyền tiếp cận thông tin và cách gửi yêu cầu, phản ánh đúng thẩm quyền.',
   },
   {
-    title: 'GÃ³c kÃ½ á»©c & lá»i há»©a',
-    location: 'Huáº¿',
-    dateLabel: '2 ngÃ y trÆ°á»›c',
+    title: 'Góc ký ức & lời hứa',
+    location: 'Huế',
+    dateLabel: '2 ngày trước',
     accent: '#ff7aa2',
     motif: 'mural',
     colors: ['#10233a', '#1f4d6b', '#ff7aa2'],
     summary:
-      'Bá»©c tÆ°á»ng poster do sinh viÃªn thá»±c hiá»‡n ghi láº¡i cÃ¡c má»‘c thá»i gian cá»§a chiáº¿n dá»‹ch vÃ  nhá»¯ng lá»i há»©a theo Ä‘uá»•i sá»± tháº­t.',
+      'Bức tường poster do sinh viên thực hiện ghi lại các mốc thời gian của chiến dịch và những lời hứa theo đuổi sự thật.',
   },
   {
-    title: 'Há»p bÃ¡o cáº­p nháº­t há»“ sÆ¡',
-    location: 'HÃ  Ná»™i',
-    dateLabel: '2 ngÃ y trÆ°á»›c',
+    title: 'Họp báo cập nhật hồ sơ',
+    location: 'Hà Nội',
+    dateLabel: '2 ngày trước',
     accent: '#c4b5fd',
     motif: 'press',
     colors: ['#191331', '#4c1d95', '#c4b5fd'],
     summary:
-      'Äáº¡i diá»‡n chiáº¿n dá»‹ch thÃ´ng tin vá» tiáº¿n Ä‘á»™ thu tháº­p chá»©ng cá»© vÃ  kÃªu gá»i cá»™ng Ä‘á»“ng bÃ¬nh tÄ©nh, khÃ´ng lan truyá»n thÃ´ng tin chÆ°a kiá»ƒm chá»©ng.',
+      'Đại diện chiến dịch thông tin về tiến độ thu thập chứng cứ và kêu gọi cộng đồng bình tĩnh, không lan truyền thông tin chưa kiểm chứng.',
   },
 ];
 
@@ -265,72 +265,72 @@ const postDefs: Array<{
   {
     _id: 'post-001-campaign-update',
     authorUid: 'uid-campaign-board',
-    authorName: 'Ban Äiá»u hÃ nh Chiáº¿n dá»‹ch',
+    authorName: 'Ban Điều hành Chiến dịch',
     motif: 'press',
     colors: ['#1f1147', '#5b21b6', '#f0abfc'],
-    kicker: 'Cáº¬P NHáº¬T 20:00',
+    kicker: 'CẬP NHẬT 20:00',
     caption:
-      'Cáº­p nháº­t 20:00 Â· Há»“ sÆ¡ kiáº¿n nghá»‹ Ä‘Ã£ Ä‘Æ°á»£c tiáº¿p nháº­n. Chiáº¿n dá»‹ch tiáº¿p tá»¥c kÃªu gá»i minh báº¡ch thÃ´ng tin vÃ  Ä‘á» nghá»‹ cá»™ng Ä‘á»“ng chá»‰ chia sáº» nguá»“n Ä‘Ã£ kiá»ƒm chá»©ng. #JusticeForHimassTanVuu',
+      'Cập nhật 20:00 · Hồ sơ kiến nghị đã được tiếp nhận. Chiến dịch tiếp tục kêu gọi minh bạch thông tin và đề nghị cộng đồng chỉ chia sẻ nguồn đã kiểm chứng. #JusticeForHimassTanVuu',
     likes: ['uid-minh-anh', 'uid-luat-su-trang', 'uid-ban-kiem-chung'],
     createdAt: minutesAgo(52),
   },
   {
     _id: 'post-002-candle-vigil',
     authorUid: 'uid-minh-anh',
-    authorName: 'Minh Anh Â· TÃ¬nh nguyá»‡n viÃªn',
+    authorName: 'Minh Anh · Tình nguyện viên',
     motif: 'vigil',
     colors: ['#0f0a24', '#3b1a4f', '#ffb454'],
-    kicker: 'ÄÃŠM 22:10 Â· Há»’ HOÃ€N KIáº¾M',
+    kicker: 'ĐÊM 22:10 · HỒ HOÀN KIẾM',
     caption:
-      'Nhá»¯ng ngá»n náº¿n Ä‘Ã£ Ä‘Æ°á»£c tháº¯p lÃªn. Mong ráº±ng sá»± kiÃªn trÃ¬ vÃ  bÃ¬nh tÄ©nh cá»§a cá»™ng Ä‘á»“ng sáº½ Ä‘Æ°á»£c Ä‘á»n Ä‘Ã¡p báº±ng má»™t káº¿t luáº­n cÃ´ng báº±ng, rÃµ rÃ ng. #JusticeForHimassTanVuu',
+      'Những ngọn nến đã được thắp lên. Mong rằng sự kiên trì và bình tĩnh của cộng đồng sẽ được đền đáp bằng một kết luận công bằng, rõ ràng. #JusticeForHimassTanVuu',
     likes: ['uid-campaign-board', 'uid-hieu-student', 'uid-pv-hien', 'uid-dan-community'],
     createdAt: hoursAgo(3),
   },
   {
     _id: 'post-003-legal-rights',
     authorUid: 'uid-luat-su-trang',
-    authorName: 'LS. Thu Trang Â· TÆ° váº¥n phÃ¡p lÃ½',
+    authorName: 'LS. Thu Trang · Tư vấn pháp lý',
     motif: 'legal',
     colors: ['#17122b', '#3d2c6b', '#ffd166'],
-    kicker: 'QUYá»€N TIáº¾P Cáº¬N THÃ”NG TIN',
+    kicker: 'QUYỀN TIẾP CẬN THÔNG TIN',
     caption:
-      'Nháº¯c láº¡i cho má»i ngÆ°á»i: yÃªu cáº§u cung cáº¥p thÃ´ng tin pháº£i gá»­i Ä‘Ãºng cÆ¡ quan cÃ³ tháº©m quyá»n, nÃªu rÃµ ná»™i dung vÃ  giá»¯ láº¡i biÃªn nháº­n. Äá»«ng chia sáº» thÃ´ng tin cÃ¡ nhÃ¢n cá»§a ngÆ°á»i khÃ¡c khi chÆ°a Ä‘Æ°á»£c phÃ©p.',
+      'Nhắc lại cho mọi người: yêu cầu cung cấp thông tin phải gửi đúng cơ quan có thẩm quyền, nêu rõ nội dung và giữ lại biên nhận. Đừng chia sẻ thông tin cá nhân của người khác khi chưa được phép.',
     likes: ['uid-minh-anh', 'uid-hieu-student'],
     createdAt: hoursAgo(6),
   },
   {
     _id: 'post-004-factcheck-thread',
     authorUid: 'uid-ban-kiem-chung',
-    authorName: 'Ban Kiá»ƒm chá»©ng Cá»™ng Ä‘á»“ng',
+    authorName: 'Ban Kiểm chứng Cộng đồng',
     motif: 'factcheck',
     colors: ['#071c2b', '#0e4f63', '#5ad1ff'],
-    kicker: 'KIá»‚M CHá»¨NG #03',
+    kicker: 'KIỂM CHỨNG #03',
     caption:
-      'PhÃ¢n loáº¡i clip Ä‘ang lan truyá»n: 2 clip cÃ³ nguá»“n gá»‘c rÃµ rÃ ng, 1 clip bá»‹ cáº¯t ghÃ©p vÃ  1 clip chÆ°a xÃ¡c minh Ä‘Æ°á»£c thá»i gian. Äá» nghá»‹ má»i ngÆ°á»i dá»«ng chia sáº» clip chÆ°a kiá»ƒm chá»©ng.',
+      'Phân loại clip đang lan truyền: 2 clip có nguồn gốc rõ ràng, 1 clip bị cắt ghép và 1 clip chưa xác minh được thời gian. Đề nghị mọi người dừng chia sẻ clip chưa kiểm chứng.',
     likes: ['uid-campaign-board', 'uid-luat-su-trang', 'uid-pv-hien', 'uid-minh-anh', 'uid-hieu-student'],
     createdAt: hoursAgo(11),
   },
   {
     _id: 'post-005-mural-wall',
     authorUid: 'uid-hieu-student',
-    authorName: 'Hiáº¿u Â· NhÃ³m Má»¹ thuáº­t Cá»™ng Ä‘á»“ng',
+    authorName: 'Hiếu · Nhóm Mỹ thuật Cộng đồng',
     motif: 'mural',
     colors: ['#0c2036', '#1b4b68', '#ff7aa2'],
-    kicker: 'TÆ¯á»œNG POSTER Â· HUáº¾',
+    kicker: 'TƯỜNG POSTER · HUẾ',
     caption:
-      'Tá»¥i mÃ¬nh váº½ xong bá»©c tÆ°á»ng poster ghi láº¡i cÃ¡c má»‘c thá»i gian cá»§a chiáº¿n dá»‹ch. Ai Ä‘i ngang qua Huáº¿ ghÃ© xem vÃ  Ä‘á»ƒ láº¡i má»™t lá»i nháº¯n nhÃ©. #JusticeForHimassTanVuu',
+      'Tụi mình vẽ xong bức tường poster ghi lại các mốc thời gian của chiến dịch. Ai đi ngang qua Huế ghé xem và để lại một lời nhắn nhé. #JusticeForHimassTanVuu',
     likes: ['uid-dan-community'],
     createdAt: hoursAgo(20),
   },
   {
     _id: 'post-006-press-briefing',
     authorUid: 'uid-pv-hien',
-    authorName: 'PV. Hiá»n Â· GÃ³c nhÃ¬n CÃ´ng dÃ¢n',
+    authorName: 'PV. Hiền · Góc nhìn Công dân',
     motif: 'petition',
     colors: ['#241326', '#6b2145', '#ff8a5c'],
-    kicker: 'Há»ŒP BÃO Â· 15:00',
+    kicker: 'HỌP BÁO · 15:00',
     caption:
-      'TÆ°á»ng thuáº­t há»p bÃ¡o: Ä‘áº¡i diá»‡n chiáº¿n dá»‹ch cho biáº¿t sáº½ tiáº¿p tá»¥c Ä‘á»‘i thoáº¡i trong khuÃ´n khá»• phÃ¡p luáº­t vÃ  kÃªu gá»i cá»™ng Ä‘á»“ng khÃ´ng lan truyá»n thÃ´ng tin chÆ°a kiá»ƒm chá»©ng.',
+      'Tường thuật họp báo: đại diện chiến dịch cho biết sẽ tiếp tục đối thoại trong khuôn khổ pháp luật và kêu gọi cộng đồng không lan truyền thông tin chưa kiểm chứng.',
     likes: ['uid-ban-kiem-chung', 'uid-campaign-board'],
     createdAt: hoursAgo(30),
   },
@@ -367,31 +367,31 @@ const DELTA_DEFS: Array<{
   {
     id: 'post-delta-001',
     authorUid: 'uid-live-desk',
-    authorName: 'BÃ n Tin Realtime',
+    authorName: 'Bàn Tin Realtime',
     caption:
-      '[Pusher delta] Tin má»›i: nhÃ³m tÃ¬nh nguyá»‡n vá»«a má»Ÿ thÃªm Ä‘iá»ƒm tiáº¿p nháº­n chá»©ng cá»© táº¡i ÄÃ  Náºµng. Má»i thÃ´ng tin Ä‘Æ°á»£c mÃ£ hÃ³a vÃ  kiá»ƒm chá»©ng trÆ°á»›c khi cÃ´ng bá»‘. #JusticeForHimassTanVuu',
+      '[Pusher delta] Tin mới: nhóm tình nguyện vừa mở thêm điểm tiếp nhận chứng cứ tại Đà Nẵng. Mọi thông tin được mã hóa và kiểm chứng trước khi công bố. #JusticeForHimassTanVuu',
     colors: ['#0f172a', '#0e7490', '#67e8f9'],
-    kicker: 'TIN NHANH Â· ÄÃ€ Náº´NG',
+    kicker: 'TIN NHANH · ĐÀ NẴNG',
     likes: ['uid-minh-anh'],
   },
   {
     id: 'post-delta-002',
     authorUid: 'uid-campaign-media',
-    authorName: 'NhÃ³m Truyá»n thÃ´ng Chiáº¿n dá»‹ch',
+    authorName: 'Nhóm Truyền thông Chiến dịch',
     caption:
-      '[Pusher delta] Báº£n tin 21:30: hÆ¡n 300 ngÆ°á»i Ä‘Ã£ tham gia tháº¯p náº¿n Ã´n hÃ²a táº¡i HÃ  Ná»™i. Cáº£m Æ¡n cá»™ng Ä‘á»“ng Ä‘Ã£ giá»¯ khÃ´ng gian an toÃ n vÃ  tÃ´n trá»ng phÃ¡p luáº­t.',
+      '[Pusher delta] Bản tin 21:30: hơn 300 người đã tham gia thắp nến ôn hòa tại Hà Nội. Cảm ơn cộng đồng đã giữ không gian an toàn và tôn trọng pháp luật.',
     colors: ['#1e1b4b', '#7c3aed', '#fbbf24'],
-    kicker: 'Báº¢N TIN 21:30 Â· HÃ€ Ná»˜I',
+    kicker: 'BẢN TIN 21:30 · HÀ NỘI',
     likes: ['uid-pv-hien', 'uid-hieu-student'],
   },
   {
     id: 'post-delta-003',
     authorUid: 'uid-factcheck-desk',
-    authorName: 'Ban Kiá»ƒm chá»©ng Cá»™ng Ä‘á»“ng',
+    authorName: 'Ban Kiểm chứng Cộng đồng',
     caption:
-      '[Pusher delta] Kiá»ƒm chá»©ng nhanh: Ä‘oáº¡n ghi Ã¢m má»›i lan truyá»n chÆ°a cÃ³ nguá»“n gá»‘c xÃ¡c thá»±c. Äá» nghá»‹ cá»™ng Ä‘á»“ng khÃ´ng chia sáº» cho Ä‘áº¿n khi cÃ³ káº¿t luáº­n kiá»ƒm chá»©ng.',
+      '[Pusher delta] Kiểm chứng nhanh: đoạn ghi âm mới lan truyền chưa có nguồn gốc xác thực. Đề nghị cộng đồng không chia sẻ cho đến khi có kết luận kiểm chứng.',
     colors: ['#0b1f2a', '#115e59', '#fda4af'],
-    kicker: 'KIá»‚M CHá»¨NG NHANH',
+    kicker: 'KIỂM CHỨNG NHANH',
     likes: [],
   },
 ];

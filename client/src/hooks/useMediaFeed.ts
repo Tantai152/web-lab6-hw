@@ -1,4 +1,4 @@
-﻿import Pusher, { type Channel } from 'pusher-js';
+import Pusher, { type Channel } from 'pusher-js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   MOCK_POSTS,
@@ -31,7 +31,7 @@ export type UploadPhase = 'idle' | 'validating' | 'signing' | 'uploading' | 'sav
 
 export interface UploadState {
   phase: UploadPhase;
-  /** 0..100 â€” real progress while uploading, eased steps during simulation. */
+  /** 0..100 — real progress while uploading, eased steps during simulation. */
   progress: number;
   message: string;
   error: string | null;
@@ -68,7 +68,7 @@ export interface UseMediaFeedResult {
 const IDLE_UPLOAD: UploadState = {
   phase: 'idle',
   progress: 0,
-  message: 'ChÆ°a cÃ³ tá»‡p nÃ o Ä‘Æ°á»£c táº£i lÃªn.',
+  message: 'Chưa có tệp nào được tải lên.',
   error: null,
 };
 
@@ -92,7 +92,7 @@ function readFileAsDataUrl(file: File): Promise<string> {
     reader.onload = () => {
       resolve(typeof reader.result === 'string' ? reader.result : '');
     };
-    reader.onerror = () => reject(reader.error ?? new Error('KhÃ´ng Ä‘á»c Ä‘Æ°á»£c tá»‡p'));
+    reader.onerror = () => reject(reader.error ?? new Error('Không đọc được tệp'));
     reader.readAsDataURL(file);
   });
 }
@@ -123,7 +123,7 @@ interface XhrUploadResult {
 
 /**
  * Native browser FormData upload via XMLHttpRequest so we get real upload progress events.
- * Content-Type is deliberately NOT set: the browser adds `multipart/form-data; boundary=â€¦`.
+ * Content-Type is deliberately NOT set: the browser adds `multipart/form-data; boundary=…`.
  */
 function xhrFormDataUpload(
   url: string,
@@ -156,10 +156,10 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
 
   const [posts, setPosts] = useState<Post[]>([]);
   const [feedSource, setFeedSource] = useState<'loading' | 'api' | 'mock'>('loading');
-  const [feedNotice, setFeedNotice] = useState('Äang táº£i feedâ€¦');
+  const [feedNotice, setFeedNotice] = useState('Đang tải feed…');
   const [syncMode, setSyncMode] = useState<'local' | 'pusher'>('local');
   const [syncNotice, setSyncNotice] = useState(
-    'Cháº¿ Ä‘á»™ delta cá»¥c bá»™: nÃºt â€œSimulate Pusher Deltaâ€ sáº½ mÃ´ phá»ng sá»± kiá»‡n realtime.',
+    'Chế độ delta cục bộ: nút “Simulate Pusher Delta” sẽ mô phỏng sự kiện realtime.',
   );
   const [lastDelta, setLastDelta] = useState<{ id: string; authorName: string; at: number } | null>(null);
   const [bookmarkedIds, setBookmarkedIds] = useState<ReadonlySet<string>>(() => new Set<string>());
@@ -203,13 +203,13 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
     async function loadFeed() {
       if (!token) {
         fallbackToMock(
-          'ChÆ°a cÃ³ Bearer token: API sáº½ tráº£ 401 cho má»i request, nÃªn Ä‘ang hiá»ƒn thá»‹ mock feed offline.',
+          'Chưa có Bearer token: API sẽ trả 401 cho mọi request, nên đang hiển thị mock feed offline.',
         );
         return;
       }
 
       setFeedSource('loading');
-      setFeedNotice('Äang Ä‘á»“ng bá»™ feed tá»« APIâ€¦');
+      setFeedNotice('Đang đồng bộ feed từ API…');
 
       try {
         const response = await fetch(`${apiUrl}/api/posts?limit=30`, {
@@ -221,15 +221,15 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
         if (!response.ok) {
           const reason =
             response.status === 401
-              ? 'API tráº£ 401 Unauthorized (Bearer token khÃ´ng há»£p lá»‡ hoáº·c Firebase Admin chÆ°a cáº¥u hÃ¬nh)'
-              : `API tráº£ HTTP ${response.status}`;
-          fallbackToMock(`${reason} â€” Ä‘ang dÃ¹ng mock feed offline.`);
+              ? 'API trả 401 Unauthorized (Bearer token không hợp lệ hoặc Firebase Admin chưa cấu hình)'
+              : `API trả HTTP ${response.status}`;
+          fallbackToMock(`${reason} — đang dùng mock feed offline.`);
           return;
         }
 
         const parsed = feedResponseSchema.safeParse(await response.json());
         if (!parsed.success) {
-          fallbackToMock('Pháº£n há»“i API khÃ´ng Ä‘Ãºng schema â€” Ä‘ang dÃ¹ng mock feed offline.');
+          fallbackToMock('Phản hồi API không đúng schema — đang dùng mock feed offline.');
           return;
         }
         if (cancelled) return;
@@ -238,15 +238,15 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
         setFeedSource('api');
         setFeedNotice(
           parsed.data.posts.length > 0
-            ? `ÄÃ£ Ä‘á»“ng bá»™ ${parsed.data.posts.length} bÃ i Ä‘Äƒng tá»« API.`
-            : 'API Ä‘Ã£ káº¿t ná»‘i nhÆ°ng chÆ°a cÃ³ bÃ i Ä‘Äƒng nÃ o â€” hÃ£y táº£i lÃªn bÃ i Ä‘áº§u tiÃªn.',
+            ? `Đã đồng bộ ${parsed.data.posts.length} bài đăng từ API.`
+            : 'API đã kết nối nhưng chưa có bài đăng nào — hãy tải lên bài đầu tiên.',
         );
       } catch (error) {
         if (controller.signal.aborted || cancelled) return;
         fallbackToMock(
           isNetworkFailure(error)
-            ? 'KhÃ´ng káº¿t ná»‘i Ä‘Æ°á»£c API (ERR_CONNECTION_REFUSED) â€” Ä‘ang dÃ¹ng mock feed vÃ  Ä‘á»“ng bá»™ cá»¥c bá»™.'
-            : 'KhÃ´ng táº£i Ä‘Æ°á»£c feed tá»« API â€” Ä‘ang dÃ¹ng mock feed offline.',
+            ? 'Không kết nối được API (ERR_CONNECTION_REFUSED) — đang dùng mock feed và đồng bộ cục bộ.'
+            : 'Không tải được feed từ API — đang dùng mock feed offline.',
         );
       }
     }
@@ -263,7 +263,7 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
     if (!pusherKey || !pusherCluster || !token) {
       setSyncMode('local');
       setSyncNotice(
-        'Cháº¿ Ä‘á»™ delta cá»¥c bá»™: nÃºt â€œSimulate Pusher Deltaâ€ sáº½ mÃ´ phá»ng sá»± kiá»‡n realtime (chÆ°a cáº¥u hÃ¬nh Pusher hoáº·c chÆ°a Ä‘Äƒng nháº­p).',
+        'Chế độ delta cục bộ: nút “Simulate Pusher Delta” sẽ mô phỏng sự kiện realtime (chưa cấu hình Pusher hoặc chưa đăng nhập).',
       );
       return;
     }
@@ -277,11 +277,11 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
 
       channel.bind('pusher:subscription_succeeded', () => {
         setSyncMode('pusher');
-        setSyncNotice(`ÄÃ£ káº¿t ná»‘i Pusher Â· kÃªnh ${PUSHER_CHANNEL} Â· sá»± kiá»‡n â€œ${PUSHER_NEW_POST_EVENT}â€.`);
+        setSyncNotice(`Đã kết nối Pusher · kênh ${PUSHER_CHANNEL} · sự kiện “${PUSHER_NEW_POST_EVENT}”.`);
       });
       channel.bind('pusher:subscription_error', () => {
         setSyncMode('local');
-        setSyncNotice('KhÃ´ng Ä‘Äƒng kÃ½ Ä‘Æ°á»£c kÃªnh Pusher â€” chuyá»ƒn sang cháº¿ Ä‘á»™ delta cá»¥c bá»™.');
+        setSyncNotice('Không đăng ký được kênh Pusher — chuyển sang chế độ delta cục bộ.');
       });
       channel.bind(PUSHER_NEW_POST_EVENT, (payload: unknown) => {
         const parsed = postSchema.safeParse(payload);
@@ -291,7 +291,7 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
       });
     } catch {
       setSyncMode('local');
-      setSyncNotice('KhÃ´ng khá»Ÿi táº¡o Ä‘Æ°á»£c Pusher â€” chuyá»ƒn sang cháº¿ Ä‘á»™ delta cá»¥c bá»™.');
+      setSyncNotice('Không khởi tạo được Pusher — chuyển sang chế độ delta cục bộ.');
     }
 
     return () => {
@@ -348,7 +348,7 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
           // Server rejected the mutation: roll the optimistic update back.
           applyLikes(current.likes, current.likes.length);
           if (mountedRef.current) {
-            setFeedNotice(`KhÃ´ng Ä‘á»“ng bá»™ Ä‘Æ°á»£c lÆ°á»£t thÃ­ch (HTTP ${response.status}) â€” Ä‘Ã£ hoÃ n tÃ¡c.`);
+            setFeedNotice(`Không đồng bộ được lượt thích (HTTP ${response.status}) — đã hoàn tác.`);
           }
           return;
         }
@@ -363,8 +363,8 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
         if (mountedRef.current) {
           setFeedNotice(
             isNetworkFailure(error)
-              ? 'Máº¥t káº¿t ná»‘i khi thÃ­ch bÃ i â€” Ä‘Ã£ giá»¯ cáº­p nháº­t optimistic táº¡i mÃ¡y.'
-              : 'Lá»—i khÃ´ng xÃ¡c Ä‘á»‹nh khi thÃ­ch bÃ i â€” Ä‘Ã£ giá»¯ cáº­p nháº­t optimistic.',
+              ? 'Mất kết nối khi thích bài — đã giữ cập nhật optimistic tại máy.'
+              : 'Lỗi không xác định khi thích bài — đã giữ cập nhật optimistic.',
           );
         }
       }
@@ -424,24 +424,24 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
     });
   }, []);
 
-  // ---- 3-step upload: 1) sign  2) FormData upload (0â†’100%)  3) save metadata ----
+  // ---- 3-step upload: 1) sign  2) FormData upload (0→100%)  3) save metadata ----
   const uploadAndCreatePost = useCallback(
     async (file: File, rawCaption: string): Promise<Post | null> => {
       const fail = (error: string): null => {
         if (mountedRef.current) {
-          setUpload({ phase: 'error', progress: 0, message: 'Táº£i lÃªn tháº¥t báº¡i.', error });
+          setUpload({ phase: 'error', progress: 0, message: 'Tải lên thất bại.', error });
         }
         return null;
       };
 
       if (mountedRef.current) {
-        setUpload({ phase: 'validating', progress: 0, message: 'Äang kiá»ƒm tra tá»‡p vÃ  chÃº thÃ­châ€¦', error: null });
+        setUpload({ phase: 'validating', progress: 0, message: 'Đang kiểm tra tệp và chú thích…', error: null });
       }
 
       // --- Validation (Zod) ---
       const parsedFile = uploadFileSchema.safeParse(file);
       if (!parsedFile.success) {
-        return fail(parsedFile.error.issues[0]?.message ?? 'Tá»‡p khÃ´ng há»£p lá»‡.');
+        return fail(parsedFile.error.issues[0]?.message ?? 'Tệp không hợp lệ.');
       }
 
       const mediaType = mediaTypeFromMime(file.type);
@@ -451,7 +451,7 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
         caption: rawCaption,
       });
       if (!parsedInput.success) {
-        return fail(parsedInput.error.issues[0]?.message ?? 'ChÃº thÃ­ch khÃ´ng há»£p lá»‡.');
+        return fail(parsedInput.error.issues[0]?.message ?? 'Chú thích không hợp lệ.');
       }
       const caption = parsedInput.data.caption;
 
@@ -460,7 +460,7 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
         setUpload({
           phase: 'signing',
           progress: 5,
-          message: 'BÆ°á»›c 1/3 Â· Xin chá»¯ kÃ½ táº£i lÃªn ngáº¯n háº¡n (â‰¤ 300 giÃ¢y)â€¦',
+          message: 'Bước 1/3 · Xin chữ ký tải lên ngắn hạn (≤ 300 giây)…',
           error: null,
         });
       }
@@ -492,12 +492,12 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
         } catch {
           signed = buildLocalSignedResponse(file, caption);
           offlineNotice =
-            'KhÃ´ng gá»i Ä‘Æ°á»£c API kÃ½ upload â€” Ä‘Ã£ dÃ¹ng chá»¯ kÃ½ mÃ´ phá»ng vÃ  tiáº¿n trÃ¬nh táº£i lÃªn trong trÃ¬nh duyá»‡t.';
+            'Không gọi được API ký upload — đã dùng chữ ký mô phỏng và tiến trình tải lên trong trình duyệt.';
         }
       } else {
         signed = buildLocalSignedResponse(file, caption);
         offlineNotice =
-          'ChÆ°a cÃ³ Bearer token nÃªn bá» qua API kÃ½ upload â€” mÃ´ phá»ng kÃ½ HMAC-SHA256 vÃ  táº£i lÃªn trong trÃ¬nh duyá»‡t.';
+          'Chưa có Bearer token nên bỏ qua API ký upload — mô phỏng ký HMAC-SHA256 và tải lên trong trình duyệt.';
       }
 
       if (!mountedRef.current) return null;
@@ -506,7 +506,7 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
       setUpload({
         phase: 'uploading',
         progress: 10,
-        message: 'BÆ°á»›c 2/3 Â· Äang táº£i media lÃªn báº±ng FormDataâ€¦',
+        message: 'Bước 2/3 · Đang tải media lên bằng FormData…',
         error: null,
       });
 
@@ -544,7 +544,7 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
           }
         } catch {
           offlineNotice =
-            'Upload FormData tá»›i Cloudinary tháº¥t báº¡i â€” Ä‘Ã£ mÃ´ phá»ng tiáº¿n trÃ¬nh vÃ  giá»¯ tá»‡p cá»¥c bá»™.';
+            'Upload FormData tới Cloudinary thất bại — đã mô phỏng tiến trình và giữ tệp cục bộ.';
           await runSimulatedProgress(10, 85, 1400);
         }
       } else {
@@ -572,7 +572,7 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
       setUpload({
         phase: 'saving',
         progress: 92,
-        message: 'BÆ°á»›c 3/3 Â· LÆ°u bÃ i Ä‘Äƒng (optimistic) vÃ  Ä‘á»“ng bá»™ metadataâ€¦',
+        message: 'Bước 3/3 · Lưu bài đăng (optimistic) và đồng bộ metadata…',
         error: null,
       });
 
@@ -612,12 +612,12 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
               );
             }
           } else {
-            offlineNotice = `LÆ°u bÃ i trÃªn API tháº¥t báº¡i (HTTP ${response.status}) â€” Ä‘Ã£ giá»¯ bÃ i Ä‘Äƒng optimistic.`;
+            offlineNotice = `Lưu bài trên API thất bại (HTTP ${response.status}) — đã giữ bài đăng optimistic.`;
           }
         } catch (error) {
           offlineNotice = isNetworkFailure(error)
-            ? 'KhÃ´ng káº¿t ná»‘i Ä‘Æ°á»£c API khi lÆ°u bÃ i â€” Ä‘Ã£ giá»¯ bÃ i Ä‘Äƒng optimistic trong phiÃªn.'
-            : 'Lá»—i khi lÆ°u bÃ i â€” Ä‘Ã£ giá»¯ bÃ i Ä‘Äƒng optimistic.';
+            ? 'Không kết nối được API khi lưu bài — đã giữ bài đăng optimistic trong phiên.'
+            : 'Lỗi khi lưu bài — đã giữ bài đăng optimistic.';
         }
       }
 
@@ -627,8 +627,8 @@ export function useMediaFeed(options: UseMediaFeedOptions): UseMediaFeedResult {
         phase: 'done',
         progress: 100,
         message: offlineNotice
-          ? `HoÃ n táº¥t 3/3 Â· BÃ i Ä‘Äƒng Ä‘Ã£ Ä‘Æ°á»£c thÃªm (optimistic). ${offlineNotice}`
-          : 'HoÃ n táº¥t 3/3 Â· BÃ i Ä‘Äƒng Ä‘Ã£ Ä‘Æ°á»£c lÆ°u vÃ  Ä‘á»“ng bá»™.',
+          ? `Hoàn tất 3/3 · Bài đăng đã được thêm (optimistic). ${offlineNotice}`
+          : 'Hoàn tất 3/3 · Bài đăng đã được lưu và đồng bộ.',
         error: null,
       });
 

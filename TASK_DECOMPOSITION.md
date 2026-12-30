@@ -10,5 +10,5 @@
   Tạo `client/src/hooks/useMediaFeed.ts`: lấy mock/API feed, Pusher delta-sync deduplicate theo `_id` kèm cleanup `channel.unbind_all()` & `pusher.disconnect()`, optimistic toggle like & prepend post, kèm upload simulator (request `/api/v2/media/sign` -> progress 0→100% -> save metadata) khi offline.
 - [x] **Task 5: Build Stories Carousel, Native `FormData` Uploader & WCAG PostCard**
   Tạo `StoriesCarousel.tsx`, `MediaUploader.tsx` (native browser `FormData`, Zod validation, real-time progress bar, `src={previewUrl || undefined}`), và `PostCard.tsx` (semantic `<button type="button">`, `aria-pressed` cho Like/Bookmark, stable `key={post._id}`).
-- [ ] **Task 6: Assemble `App.tsx`, Styling, Verify Typecheck & Build**
+- [x] **Task 6: Assemble `App.tsx`, Styling, Verify Typecheck & Build**
   Hoàn thiện giao diện `#JusticeForHimassTanVuu` sạch đẹp (kèm nút "Simulate Pusher Delta" + auth toggle để test Bearer token header). Chạy `npm run typecheck` ở cả `server/` & `client/`, và `npm run build` ở `client/`.
