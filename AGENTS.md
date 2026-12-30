@@ -26,8 +26,13 @@ This repository implements a local, security-hardened **Web-Dev MCP Server** (MC
 └─ agent-qa/                  # Bounded ToolLoopAgent + CLI (live Gemini or --mock)
    ├─ package.json
    ├─ tsconfig.json           # strict: true, NodeNext ESM
+   ├─ fixtures/checkout.html  # Demo markup audited/patched by --mock (no secrets)
    └─ src/
       ├─ agent.ts             # ToolLoopAgent config: stopWhen isStepCount(15), toolApproval
+      ├─ toolLoopAgent.ts     # Bounded agent loop + isStepCount() + approval-gate handling
+      ├─ mcpClient.ts         # Minimal MCP stdio JSON-RPC client (spawns mcp-server/dist/stdio.js)
+      ├─ mockDriver.ts        # Deterministic offline model script for --mock
+      ├─ geminiDriver.ts      # Live @google/genai function-calling driver
       └─ cli.ts               # Live Gemini mode (GEMINI_API_KEY) + --mock offline simulation
 ```
 
@@ -65,7 +70,7 @@ Output files that might contain secrets are never echoed verbatim. Secret findin
 - Each of the three MCP tools is exposed as a typed agent tool. Read-only tools (`scan_env_secrets`, `audit_wcag_route`) may run automatically; `propose_a11y_patch` must surface its unified diff and wait for a human `y/N` decision before being considered approved.
 - `src/cli.ts`:
   - **Live mode:** when `GEMINI_API_KEY` is set, uses `@google/genai` to drive Gemini with the typed tool declarations; the approval gate is still enforced locally.
-  - **`--mock` mode (offline):** no network, no API key, no browser required. Runs a deterministic simulation that invokes all three tools, prints each result, and demonstrates the `propose_a11y_patch` unified diff approval prompt.
+  - **`--mock` mode (offline):** no network, no API key, no browser required. Runs a deterministic simulation that invokes all three tools over a real MCP stdio subprocess, prints each result, and demonstrates the `propose_a11y_patch` unified diff approval prompt. When stdin is not a TTY (CI/pipes), the approval gate fails closed and reports the patch as REJECTED without hanging. `npm run start:mock` requires `mcp-server/` to be built first.
   - If `GEMINI_API_KEY` is missing and `--mock` was not passed, the CLI prints a clear message and exits non-zero (or falls back per its own help text) — it never pretends to be a live model call.
 
 ## 3. Setup
