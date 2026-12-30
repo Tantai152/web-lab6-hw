@@ -49,7 +49,7 @@ client/
   - Thiếu DSN → SDK là no-op an toàn, không gọi mạng, không crash; overlay RUM cục bộ vẫn theo dõi và hiển thị LCP/INP/CLS.
 - `dataCollection` tắt gửi thông tin người dùng, cookie, header và query params; `beforeSend` xoá thêm header `authorization` / `cookie` nếu có.
 - `useWebVitals` đăng ký `PerformanceObserver` cho `largest-contentful-paint`, `event` (Event Timing, ngưỡng 40ms), `layout-shift` (bỏ qua shift do người dùng gây ra). Khi trình duyệt không hỗ trợ (jsdom/headless) hoặc chỉ số chưa xuất hiện, hook dùng baseline giả lập an toàn `{ lcp: 1240ms, inp: 84ms, cls: 0.03 }` và ghi rõ nguồn chỉ số trên UI.
-- "Simulate Matchday Spike" hiển thị `{ lcp: 3860ms, inp: 468ms, cls: 0.27 }` (cả 3 đều "Kém") để minh hoạ sự cố khi lượng CĐV truy cập tăng đột biến sau trận thua.
+- "Simulate Matchday Spike" hiển thị `{ lcp: 4260ms, inp: 568ms, cls: 0.27 }` (cả 3 đều "Kém") để minh hoạ sự cố khi lượng CĐV truy cập tăng đột biến sau trận thua.
 
 ### Biến môi trường (`.env.example`)
 

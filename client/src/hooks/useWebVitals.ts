@@ -52,7 +52,7 @@ export interface UseWebVitalsResult extends WebVitalsSnapshot {
 export const SIMULATED_BASELINE: VitalBaseline = { lcp: 1240, inp: 84, cls: 0.03 };
 
 /** Readings shown after pressing "Simulate Matchday Spike". */
-export const SPIKE_READINGS: VitalBaseline = { lcp: 3860, inp: 468, cls: 0.27 };
+export const SPIKE_READINGS: VitalBaseline = { lcp: 4260, inp: 568, cls: 0.27 };
 
 const NO_SUPPORT: WebVitalsSupported = { lcp: false, inp: false, cls: false };
 const NONE_OBSERVED: WebVitalsObserved = { lcp: null, inp: null, cls: null };
